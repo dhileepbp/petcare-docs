@@ -67,3 +67,5 @@ DoggyVille has no labels yet, so both sections show an empty state.
 DoggyVille already has three vaccine types, all required and active: **Bordetella, DHLPP, and Rabies**. Each row has a ⋯ menu.
 
 Columns: Name, Required, Status. Search: *Search vaccine types...*. The dialog has a **Name** (for example `Rabies`, up to 100 characters) and a **Required** tick box: *"Pets are expected to have this vaccine."* Required types are flagged on every pet. **Deactivating** a type stops it being offered for new vaccination records but leaves existing records alone.
+
+These types are separate from the **Corona**, **Lepto**, and **tick prevention** dates on the pet form, which are the dates that [Vaccine Notifications](08-customers-pets.md#vaccine-notifications) watch.

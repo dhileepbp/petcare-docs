@@ -37,6 +37,17 @@ A booking moves through: **Pending → Confirmed → Checked in → In progress 
 
 Check-out is blocked while the booking still has started, unfinished tasks. A message titled *"Open tasks must be closed first"* tells you to close them on the Dispatch Board ([Tasks & operations](10-tasks-operations.md)). Tasks that were never started are cancelled automatically at check-out.
 
+### Requests from the customer portal
+
+A customer can ask for a visit in the [customer portal](16-customer-portal.md). The request arrives as a **Pending** booking (shown as *Awaiting Confirmation* on the customer's Bookings tab) with the note *"[Customer portal request]"*. It has a **date only**: no start time, price, or kennel. Nothing is charged and no capacity is held until you confirm it.
+
+- **Where you see it:** the **Pending** tab here, the customer's **Bookings** tab, and the [Dashboard](07-dashboard.md), where it carries a **Needs confirmation** pill. You are not notified when one arrives, so check these daily.
+- **To confirm it**, open the booking from any of those places and click **Confirm request**. Set the **Start date**, **Start time**, and **Price**. The price is filled in from the default (pet, customer, branch, or the service's default price) and a line under it names the source; you can overtype it. Click **Confirm booking**. You see *"Booking confirmed. You can now check the pet in."* Until you do, **check-in is not offered**.
+- **To decline it**, use **Cancel** on the same screen. A pending request can be cancelled.
+- A customer can have at most 10 requests waiting at once.
+
+A row's link to the booking reads **Review request** for a pending booking and **View Details** for any other. It takes you to the customer's **Bookings** tab with that booking open. That is where **Confirm request**, check-in, check-out, and **Cancel** live.
+
 ## Create a booking
 
 Click **New Booking**, or go to `/en/t/doggyville/bookings/new`. The page is titled *New Booking: Create a new booking for a customer*, with three steps: **Date & Time → Details → Review**. You can click a finished step to go back.
@@ -92,15 +103,81 @@ A booking is a coloured block at its time (here *pet1 · Daycare · c1, 9:00 AM 
 
 **Route:** `/en/t/doggyville/kennel-runs`
 
-A week grid of your kennels for the selected branch. The subtitle reads *Configured kennels for this branch: 10*.
+This page shows which kennels are in use, **one day at a time**, for the selected branch. It replaced a long table with one row for every kennel and every day. The line under the title reads, for example, *"16 of 30 kennels in use on Sunday, 27 December"*.
 
-![Daycare & Boarding](images/09-kennel-runs.png)
+![Daycare & Boarding, day view](images/09-kennel-runs.png)
 
-1. **Kennel**: one row per kennel (Suite 01 to Suite 10), then your named areas (*Large Dog Room 0/10*, *Small Dog Room 0/5*).
-2. **Available**: kennel status legend.
-3. **Occupied**: the others are *In-Process* and *Overlapped*.
+1. **Date controls**: previous day, the date button (opens a calendar), next day, and **Today**. You can go a year either way.
+2. **Day strip**: seven buttons, three days before to three days after the day you chose. Each shows the weekday (or *Today*), the date, *used/total* kennels, and a small bar that is green when the day is open, amber when it is filling up, and red when it is full. Click a day to switch to it. Moving within the loaded days is instant.
+3. **Day / Week** switch.
+4. **Search**: *Search pet, owner or booking #*. It matches a pet name, an owner name, a booking number, or a kennel label such as *Suite 07*.
+5. **Filter tiles**: **In use**, **Arriving**, **Leaving**, and **Free**, each with a count for the chosen day. Click a tile to show only those kennels; click it again to clear the filter. The selected tile gets a purple outline.
+6. **Kennel cards**: one card for each kennel that has a pet. A card shows the kennel (*Suite 01*), a status label, the pet, the owner, *Overnight* or *Daycare*, the dates (for example *25 Dec – 30 Dec · 5 nights*), and extra labels when they apply. Click a card to open its details.
+7. **Free kennels**: every empty kennel as a small numbered square in one wrapped row, so a dozen empty kennels take one line.
+8. **Play areas**: a bar for each named area (*Large Dog Room 3 / 10*), with a *Full* label when it is at capacity.
+9. **No kennel or area yet**: bookings on that day that have neither a kennel nor an area, for example a request from the [customer portal](16-customer-portal.md) that has not been placed. It only appears when there are some. Click one to see it.
 
-Use the arrows and the date button to move through days. The **Summary** row for each day reads *"N occupied · N available of N kennels"* with a label of *Available*, *Filling up*, or *Full*. The *Status* row shows small counters. The column for today is highlighted. The legend also marks check-in, check-out, overnight, daycare, and overlap warning icons.
+A red banner above the tiles, *"1 kennel has overlapping bookings on this day."*, appears when two bookings cover the same kennel on the same day.
+
+> The screenshots in this section were taken from a test workspace with made-up pets and owners, not from DoggyVille's data. The numbers on the screenshot (30 kennels, 16 in use) come from that test data.
+
+### Statuses on a card
+
+| Label | Meaning |
+|-------|---------|
+| **In kennel** (green) | The pet has been checked in (*Checked in* or *In progress*). |
+| **Reserved** (blue) | A pending or confirmed booking for this day; the pet has not arrived. |
+| **Conflict** (red) | Two or more bookings cover the same kennel on the same day. The card shows the earliest-created booking and a *+N overlapping* label. |
+| **Leaving today** (amber) | The only booking in the kennel ends today. |
+
+Extra labels on a card:
+
+- **Arriving today**: the stay starts today.
+- **Same-day visit**: the booking starts and ends on today's date, for example a short daycare visit. These show as *Daycare*, with the date and *same day*, and count as in use for that day. They also count in the **Arriving** and **Leaving** tiles, because the pet does both.
+- *<pet> leaving*: one pet leaves a kennel that another pet arrives in on the same day.
+
+Every status has a word and an icon, not only a colour.
+
+### How a stay counts toward a day
+
+- A **multi-day stay** covers its check-in day up to, but **not** including, its check-out day. A pet checking out on the 29th is shown as *Leaving today* on the 29th, and the kennel counts as free for new arrivals.
+- A **same-day visit** covers that one day. Before this was changed, these visits did not appear on the page at all.
+- The day strip, the filter tiles, the *Play areas* bars, and the Week view all follow the same rule, so their numbers agree.
+
+> **A same-day visit and an overnight stay in the same kennel on the same day show as a Conflict**, even if the visit ends before the other pet arrives. The page works by calendar date, not by clock time. Open the card to read the times and decide.
+>
+> **The booking form is stricter in a different way.** When you create a booking, it still checks kennel and area space by nights only, so it does **not** stop you booking a same-day visit into a kennel or area that is already used by another same-day visit. The Daycare & Boarding page will show that as a Conflict or a full area afterwards.
+
+### Details panel
+
+Clicking a card opens a panel on the right (full width on a phone) with each booking in that kennel.
+
+![Details panel for a kennel with two overlapping bookings](images/09-kennel-runs-detail.png)
+
+1. The first booking: the pet, **Booking #**, status, **Owner**, **Service**, **Stay type**, **Check-in**, **Check-out**, and **Length** (*Same day* or *N nights*).
+2. Any other booking in the same kennel on the same day. Here *Suite 13* holds a confirmed stay for Simba and a pending one for Oreo, so both are listed and you can see which to move.
+3. **Open booking**: opens the booking on the customer's Bookings tab.
+
+### Filtering
+
+![Filtered to arrivals](images/09-kennel-runs-arriving.png)
+
+Clicking **Arriving** (here 7) leaves only the kennels with a pet arriving today. The same works for **In use**, **Leaving**, and **Free**.
+
+### Week view
+
+Choose **Week** to see the older grid: one column for each of the seven days, with a **Summary** row (*"N occupied · N available of N kennels"* and *Available*, *Filling up*, or *Full*), a **Status** row of small counters, then a row for each kennel, then your named areas.
+
+![Daycare & Boarding, week view](images/09-kennel-runs-week.png)
+
+1. **Day / Week** switch.
+2. **Show empty kennels**: by default the grid shows **only kennels that have a booking in those seven days**. Switch this on to list all of them.
+3. The grid. Today's column is outlined. A pet name carries small icons: a house for an overnight stay, a sun for daycare, an arrow in for check-in, and an arrow out for check-out. A same-day visit shows both arrows. A red triangle marks an overlap. The legend above the grid reads *Available, Occupied, In-Process, Overlapped*.
+
+### Limits
+
+- The page works by **calendar date**. It does not show clock times; open a card for those.
+- Only bookings with a kennel number are shown on kennel cards. A booking with a named area but no kennel counts toward the area bar only.
 
 ## Running a booking (service execution)
 
